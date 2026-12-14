@@ -18,3 +18,17 @@ time.sleep(1)
 
 np[0] = (0, 0, 0)  # Off
 np.write()
+
+button = Pin(9, Pin.IN, Pin.PULL_UP)
+
+
+def update_pixel(pin):
+    np[0] = (0, 0, 25) if pin.value() == 0 else (0, 0, 0)
+    np.write()
+
+
+button.irq(
+    handler=update_pixel,
+    trigger=Pin.IRQ_FALLING | Pin.IRQ_RISING,
+)
+update_pixel(button)
